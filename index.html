@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Jean-Marin de La Bretesche – Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    /* --------- STYLE GLOBAL --------- */
+    body {
+      font-family: Arial, system-ui, sans-serif;
+      margin: 0;
+      color: #222;
+      background: linear-gradient(135deg, #0129B2, #168581);
+      background-attachment: fixed;
+      text-align: center;
+    }
+
+    a {
+      color: #0077b5;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* --------- HEADER --------- */
+    header {
+      color: white;
+      padding: 40px 20px 30px;
+    }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 900px;
+      margin: 0 auto;
+      gap: 20px;
+    }
+
+    .header-text {
+      text-align: left;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.2rem;
+    }
+
+    header p {
+      margin-top: 10px;
+      font-size: 1rem;
+      opacity: 0.95;
+    }
+
+    .header-photo {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid white;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    }
+
+    /* --------- CONTENU PRINCIPAL --------- */
+    main {
+      max-width: 720px;
+      margin: 25px auto 40px;
+      padding: 0 20px;
+    }
+
+    /* --------- ACCORDÉONS --------- */
+    .accordion {
+      background: #ffffff;
+      margin-bottom: 20px;
+      border-radius: 18px;
+      border: 1px solid #e5e5e5;
+      overflow: hidden;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      cursor: pointer;
+    }
+
+    .accordion:hover {
+      transform: scale(1.03);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.18);
+    }
+
+    .accordion-header {
+      margin: 0;
+      padding: 16px 20px;
+      font-size: 1.3rem;
+      background: #ffffff;
+      user-select: none;
+      border-bottom: 1px solid #f0f0f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .accordion-title {
+      text-align: left;
+    }
+
+    .accordion-icon {
+      font-size: 1.4rem;
+      transition: transform 0.25s ease;
+    }
+
+    .accordion.open .accordion-icon {
+      transform: rotate(90deg);
+    }
+
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s ease;
+      padding: 0 20px;
+      text-align: left;
+    }
+
+    .accordion-content.open {
+      padding: 18px 20px 20px;
+    }
+
+    .accordion-content p {
+      margin-top: 0;
+      line-height: 1.5;
+    }
+
+    .accordion-content ul {
+      padding-left: 18px;
+      margin: 8px 0 0;
+    }
+
+    .accordion-content li {
+      margin-bottom: 6px;
+    }
+
+    /* --------- TAGS --------- */
+    .tags {
+      margin-top: 8px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #f1f1f1;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      margin-right: 5px;
+      margin-top: 5px;
+    }
+
+    /* --------- BOUTONS --------- */
+    .btn-linkedin,
+    .btn-cv {
+      display: inline-block;
+      color: white;
+      padding: 12px 22px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1rem;
+      margin-top: 12px;
+      transition: 0.25s ease;
+      border: none;
+    }
+
+    .btn-linkedin {
+      background: #0077b5;
+    }
+
+    .btn-linkedin:hover {
+      background: #005f8d;
+      transform: scale(1.07);
+    }
+
+    .btn-cv {
+      background: #1e9e55;
+    }
+
+    .btn-cv:hover {
+      background: #0f7f3d;
+      transform: scale(1.07);
+    }
+
+    /* --------- FOOTER --------- */
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #ffffff;
+      padding: 18px 0 22px;
+      margin-top: 10px;
+      opacity: 0.9;
+    }
+
+    /* --------- RESPONSIVE --------- */
+    @media (max-width: 650px) {
+      .header-content {
+        flex-direction: column-reverse;
+        text-align: center;
+      }
+
+      .header-text {
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- --------- HEADER --------- -->
+  <header>
+    <div class="header-content">
+      <div class="header-text">
+        <h1>Jean-Marin de La Bretesche</h1>
+        <p>Étudiant en Bachelor Business Development & Marketing – IDRAC Lyon</p>
+      </div>
+      <img src="photo.jpg" alt="Photo de profil" class="header-photo">
+    </div>
+  </header>
+
+  <!-- --------- CONTENU --------- -->
+  <main>
+
+    <!-- À PROPOS -->
+    <div class="accordion" onclick="toggleAccordion(this)">
+      <div class="accordion-header">
+        <span class="accordion-title">À propos</span>
+        <span class="accordion-icon">›</span>
+      </div>
+      <div class="accordion-content">
+        <p>
+          Je suis étudiant en développement commercial et marketing, passionné par le digital,
+          l'entrepreneuriat et les projets concrets (sport, événements, humanitaire...).
+        </p>
+        <p>
+          Mon objectif : développer des projets qui ont du sens, apprendre en faisant et apporter
+          de la valeur aux entreprises avec lesquelles je travaille.
+        </p>
+        <div class="tags">
+          <span class="tag">Réactif</span>
+          <span class="tag">Attentif</span>
+          <span class="tag">Déterminé</span>
+          <span class="tag">Projets étudiants</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJETS -->
+    <div class="accordion" onclick="toggleAccordion(this)">
+      <div class="accordion-header">
+        <span class="accordion-title">Projets</span>
+        <span class="accordion-icon">›</span>
+      </div>
+      <div class="accordion-content">
+        <ul>
+          <li>
+            <strong>4L Trophy – Association "JM&G en 4L" :</strong>
+            projet humanitaire pour soutenir l’association Enfant du Désert au Maroc
+            (recherche de sponsors, collecte de fournitures scolaires, communication).
+          </li>
+          <li>
+            <strong>Club Food & Wine :</strong>
+            création d’un club étudiant pour rassembler les étudiants autour de moments conviviaux
+            (organisation d’événements, gestion de budget, communication).
+          </li>
+          <li>
+            <strong>Création de site :</strong>
+            développement de ce portfolio personnel pour présenter mon profil, mes projets et faciliter
+            les contacts professionnels.
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="accordion" onclick="toggleAccordion(this)">
+      <div class="accordion-header">
+        <span class="accordion-title">Contact</span>
+        <span class="accordion-icon">›</span>
+      </div>
+      <div class="accordion-content">
+        <p>
+          Je suis ouvert à :
+        </p>
+        <ul>
+          <li>Une alternance en business development / marketing</li>
+          <li>Des projets étudiants ou associatifs</li>
+          <li>Des collaborations autour du digital</li>
+        </ul>
+        <p>
+          Email : 
+          <a href="mailto:jeanmarindelabretesche@gmail.com">
+            jeanmarindelabretesche@gmail.com
+          </a>
+        </p>
+        <a class="btn-linkedin" 
+           href="https://www.linkedin.com/in/jean-marin-de-la-bretesche-4960542a1/" 
+           target="_blank">
+          🔗 Voir mon profil LinkedIn
+        </a>
+      </div>
+    </div>
+
+    <!-- CV -->
+    <div class="accordion" onclick="toggleAccordion(this)">
+      <div class="accordion-header">
+        <span class="accordion-title">Télécharger mon CV</span>
+        <span class="accordion-icon">›</span>
+      </div>
+      <div class="accordion-content">
+        <p>
+          Vous pouvez télécharger mon CV complet (format PDF) en cliquant sur le bouton ci-dessous :
+        </p>
+        <a class="btn-cv" href="CV.pdf" download>
+          📄 Télécharger mon CV
+        </a>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- --------- FOOTER --------- -->
+  <footer>
+    © <span id="year"></span> – Site personnel de Jean-Marin de La Bretesche
+  </footer>
+
+  <!-- --------- SCRIPT --------- -->
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function toggleAccordion(accordion) {
+      const content = accordion.querySelector('.accordion-content');
+      const icon = accordion.querySelector('.accordion-icon');
+
+      const isOpen = content.style.maxHeight;
+
+      // Fermer tous les autres accordéons
+      document.querySelectorAll('.accordion-content').forEach(c => {
+        if (c !== content) {
+          c.style.maxHeight = null;
+          c.classList.remove('open');
+        }
+      });
+      document.querySelectorAll('.accordion').forEach(a => {
+        if (a !== accordion) {
+          a.classList.remove('open');
+        }
+      });
+
+      // Ouvrir / fermer celui cliqué
+      if (isOpen) {
+        content.style.maxHeight = null;
+        content.classList.remove('open');
+        accordion.classList.remove('open');
+      } else {
+        content.style.maxHeight = content.scrollHeight + "px";
+        content.classList.add('open');
+        accordion.classList.add('open');
+      }
+    }
+  </script>
+
+</body>
+</html>
